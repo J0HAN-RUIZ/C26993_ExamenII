@@ -1,0 +1,50 @@
+﻿@model List<C26993_ExamenII.Model.Membresia>
+
+@{
+    ViewBag.Title = "Membresías Registradas";
+}
+
+<h2>Membresías Registradas</h2>
+
+<form method="get" asp-action="Index">
+    <div class="input-group mb-3" style="max-width:400px">
+        <input type="text" name="identificacion" value="@ViewBag.Identificacion" class="form-control" placeholder="Filtrar por identificación" />
+        <button class="btn btn-primary" type="submit">Buscar</button>
+        <a class="btn btn-secondary" asp-action="Index">Limpiar</a>
+    </div>
+</form>
+
+<a class="btn btn-success mb-3" asp-action="Agregar">+ Agregar Membresía</a>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Identificación</th>
+            <th>Nombre Completo</th>
+            <th>Tipo de Plan</th>
+            <th>Fecha de Inicio</th>
+            <th>Fecha de Vencimiento</th>
+            <th>Estado</th>
+            <th>Monto Total</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var m in Model)
+        {
+            <tr>
+                <td>@m.Identificacion</td>
+                <td>@m.Nombre @m.Apellidos</td>
+                <td>@(m.TipoDePlan == 1 ? "Mensual" : m.TipoDePlan == 2 ? "Trimestral" : "Anual")</td>
+                <td>@m.FechaDeInicio.ToString("dd/MM/yyyy")</td>
+                <td>@m.FechaDeVencimiento.ToString("dd/MM/yyyy")</td>
+                <td>@(m.Estado == 1 ? "Activa" : "Vencida")</td>
+                <td>₡@m.MontoTotal.ToString("N2")</td>
+                <td>
+                    <a class="btn btn-info btn-sm" asp-action="Detalle" asp-route-id="@m.Id">Detalle</a>
+                    <a class="btn btn-warning btn-sm" asp-action="Editar" asp-route-id="@m.Id">Editar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

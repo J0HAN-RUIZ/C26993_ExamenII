@@ -1,0 +1,44 @@
+﻿@model C26993_ExamenII.Model.Membresia
+
+@{
+    ViewBag.Title = "Editar Membresía";
+}
+
+<h2>Editar Membresía</h2>
+
+<form method="post" asp-action="Editar" asp-route-id="@Model.Id">
+    <input type="hidden" name="Id" value="@Model.Id" />
+    <input type="hidden" name="Identificacion" value="@Model.Identificacion" />
+    <input type="hidden" name="FechaDeInicio" value="@(Model.FechaDeInicio.ToString("yyyy-MM-dd"))" />
+
+    <div class="mb-3">
+        <label class="form-label">Identificación</label>
+        <input type="text" value="@Model.Identificacion" class="form-control" disabled />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input type="text" name="Nombre" value="@Model.Nombre" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Apellidos</label>
+        <input type="text" name="Apellidos" value="@Model.Apellidos" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Teléfono</label>
+        <input type="text" name="Telefono" value="@Model.Telefono" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Precio Base Mensual</label>
+        <input type="number" step="0.01" name="PrecioBaseMensual" value="@Model.PrecioBaseMensual" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Tipo de Plan</label>
+        <select name="TipoDePlan" class="form-select" required>
+            <option value="1" @(Model.TipoDePlan == 1 ? "selected" : "")>Mensual</option>
+            <option value="2" @(Model.TipoDePlan == 2 ? "selected" : "")>Trimestral</option>
+            <option value="3" @(Model.TipoDePlan == 3 ? "selected" : "")>Anual</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-warning">Guardar cambios</button>
+    <a class="btn btn-secondary" asp-action="Index">Cancelar</a>
+</form>

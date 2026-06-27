@@ -1,0 +1,39 @@
+﻿@model List<C26993_ExamenII.Model.Membresia>
+
+@{
+    ViewBag.Title = "Membresías Vencidas";
+}
+
+<h2>Membresías Vencidas</h2>
+
+<form method="get" asp-action="Vencidas">
+    <div class="input-group mb-3" style="max-width:400px">
+        <input type="text" name="identificacion" value="@ViewBag.Identificacion" class="form-control" placeholder="Filtrar por identificación" />
+        <button class="btn btn-primary" type="submit">Buscar</button>
+        <a class="btn btn-secondary" asp-action="Vencidas">Limpiar</a>
+    </div>
+</form>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-danger">
+        <tr>
+            <th>Identificación</th>
+            <th>Nombre</th>
+            <th>Tipo de Plan</th>
+            <th>Fecha de Inicio</th>
+            <th>Fecha de Vencimiento</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var m in Model)
+        {
+            <tr>
+                <td>@m.Identificacion</td>
+                <td>@m.Nombre</td>
+                <td>@(m.TipoDePlan == 1 ? "Mensual" : m.TipoDePlan == 2 ? "Trimestral" : "Anual")</td>
+                <td>@m.FechaDeInicio.ToString("dd/MM/yyyy")</td>
+                <td>@m.FechaDeVencimiento.ToString("dd/MM/yyyy")</td>
+            </tr>
+        }
+    </tbody>
+</table>

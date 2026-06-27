@@ -1,0 +1,42 @@
+﻿@model C26993_ExamenII.Model.Membresia
+
+@{
+    ViewBag.Title = "Detalle de Membresía";
+}
+
+<h2>Detalle de Membresía</h2>
+
+<dl class="row">
+    <dt class="col-sm-3">Identificación</dt>
+    <dd class="col-sm-9">@Model.Identificacion</dd>
+
+    <dt class="col-sm-3">Nombre</dt>
+    <dd class="col-sm-9">@Model.Nombre</dd>
+
+    <dt class="col-sm-3">Apellidos</dt>
+    <dd class="col-sm-9">@Model.Apellidos</dd>
+
+    <dt class="col-sm-3">Teléfono</dt>
+    <dd class="col-sm-9">@Model.Telefono</dd>
+
+    <dt class="col-sm-3">Tipo de Plan</dt>
+    <dd class="col-sm-9">@(Model.TipoDePlan == 1 ? "Mensual" : Model.TipoDePlan == 2 ? "Trimestral" : "Anual")</dd>
+
+    <dt class="col-sm-3">Precio Base Mensual</dt>
+    <dd class="col-sm-9">₡@Model.PrecioBaseMensual.ToString("N2")</dd>
+
+    <dt class="col-sm-3">Fecha de Inicio</dt>
+    <dd class="col-sm-9">@Model.FechaDeInicio.ToString("dd/MM/yyyy")</dd>
+
+    <dt class="col-sm-3">Fecha de Vencimiento</dt>
+    <dd class="col-sm-9">@Model.FechaDeVencimiento.ToString("dd/MM/yyyy")</dd>
+
+    <dt class="col-sm-3">Estado</dt>
+    <dd class="col-sm-9">@(Model.Estado == 1 ? "Activa" : "Vencida")</dd>
+
+    <dt class="col-sm-3">Monto Total</dt>
+    <dd class="col-sm-9">₡@Model.MontoTotal.ToString("N2")</dd>
+</dl>
+
+<a class="btn btn-warning" asp-action="Editar" asp-route-id="@Model.Id">Editar</a>
+<a class="btn btn-secondary" asp-action="Index">Volver</a>

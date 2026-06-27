@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/BL/">
+    <File Path="MembresiaBL.cs" />
+  </Folder>
+  <Folder Name="/DA/">
+    <File Path="MembresiaDA.cs" />
+  </Folder>
+  <Folder Name="/Middleware/">
+    <File Path="ApiKeyMiddleware.cs" />
+  </Folder>
+  <Folder Name="/Model/">
+    <File Path="Membresia.cs" />
+  </Folder>
+  <Project Path="C26993_ExamenII/C26993_ExamenII.csproj" />
+</Solution>
